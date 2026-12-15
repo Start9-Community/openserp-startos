@@ -57,11 +57,12 @@ The `openserp` image is upstream's final stage rebuilt: the Go server and
 `chromedp/headless-shell` with Debian's `ca-certificates` for the server's own
 HTTPS requests, plus `mutool` (MuPDF) for PDF extraction and `tini` for
 process reaping, matching upstream's image. The pinned Chromium's compiled
-root store no longer lists emSign ECC Root CA - G3, and the installed system
-bundle excludes it (the build asserts that), so the image adds an explicit
-deny record for it in the `chrome` user's NSS database at
-`/home/chrome/.pki/nssdb` as a second line of defense. The checked-in
-certificate is a deny record, not a trust anchor. The rebuild is temporary:
+root store no longer lists emSign ECC Root CA - G3 (checked for this digest),
+and the installed system bundle excludes it (the build asserts that). The
+image therefore adds an explicit deny record for G3 in the `chrome` user's NSS
+database at `/home/chrome/.pki/nssdb` as a second line of defense. The
+checked-in certificate is a deny record, not a trust anchor. The rebuild is
+temporary:
 return to upstream's `karust/openserp` only after both its browser and system
 trust stores reject G3 — an image's build date alone does not establish that,
 and upstream's current image still lists G3 in its browser and ships no CA
@@ -166,8 +167,8 @@ CDN response could act with the credentials a browser sends to that origin.
 
 **The service will not start until an API password is set.** A `critical` task
 raised at install points at the action that sets one, and StartOS refuses
-`start` while it stands. The proxy rejects requests even before the task is
-completed.
+`start` while it stands. Nothing is listening until the task is cleared; once
+running, every address demands the credential.
 
 Nothing else is configured. Once the password is set the server starts, and the
 MCP adapter follows once the server's health check passes.
