@@ -34,5 +34,5 @@ verified, tried, and decided belongs in the commit message and the PR body.
 
 ## This repo
 
-- **Keep `runAsInit` on the `openserp` daemon** — StartOS runs `tini` as PID 1.
+- **Keep `runAsInit` on the `openserp` daemon** — StartOS's own init is PID 1 otherwise; the image's `tini -s` entrypoint is expected to be PID 1 and reaps Chromium orphans.
 - **Regenerate `mcp/package-lock.json` when changing the `mcp` image's dependencies** — it pins that image's whole graph.

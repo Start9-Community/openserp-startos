@@ -42,6 +42,8 @@ The running service's `/docs` page is the interactive API reference.
      "<address>/duck/search?text=StartOS&limit=5"
    ```
 
+   `curl` prompts for the password, so it does not land in your shell history.
+
 Endpoints worth knowing:
 
 - `/mega/search?text=privacy` — search several engines at once
@@ -72,12 +74,11 @@ sends the username and password just as a client does.
 ### If you publish OpenSERP through a tunnel
 
 If you publish OpenSERP through a tunnel such as StartTunnel to keep your home
-IP private, also select the tunnel as the gateway on OpenSERP's
-[Outbound Traffic](https://docs.start9.com/start-os/outbound-traffic.html) tab.
-Publishing the interface does not change where searches and extractions leave
-from. If they leave through your home connection, search engines and sites you
-extract see your home IP. If the tunnel is for another reason, such as a port
-your router cannot forward, there is nothing to change.
+IP private, send its outbound traffic through that tunnel as well. Searches and
+page extractions are requests the service makes on its own, and they otherwise
+leave through the server's normal outbound route — the search engines and any
+site you extract would see your home address. If the tunnel is for another
+reason, such as a port your router cannot forward, there is nothing to change.
 
 ### If you lose the password
 

@@ -3,7 +3,7 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 export const current = VersionInfo.of({
   version: '0.8.22:0',
   releaseNotes: {
-    en_US: `Updates OpenSERP to 0.8.22. Requires StartOS 0.4.3 or later.
+    en_US: `Updates OpenSERP to 0.8.22.
 
 **Features**
 
@@ -14,7 +14,7 @@ export const current = VersionInfo.of({
 - The MCP adapter adds batch extraction and truncates long page text by default.
 
 Full notes: https://github.com/karust/openserp/releases and https://www.npmjs.com/package/@openserp/mcp`,
-    es_ES: `Actualiza OpenSERP a 0.8.22. Requiere StartOS 0.4.3 o posterior.
+    es_ES: `Actualiza OpenSERP a 0.8.22.
 
 **Novedades**
 
@@ -25,7 +25,7 @@ Full notes: https://github.com/karust/openserp/releases and https://www.npmjs.co
 - El adaptador MCP añade extracción por lotes y recorta el texto de las páginas largas de forma predeterminada.
 
 Notas completas: https://github.com/karust/openserp/releases y https://www.npmjs.com/package/@openserp/mcp`,
-    de_DE: `Aktualisiert OpenSERP auf 0.8.22. Erfordert StartOS 0.4.3 oder neuer.
+    de_DE: `Aktualisiert OpenSERP auf 0.8.22.
 
 **Neuerungen**
 
@@ -36,7 +36,7 @@ Notas completas: https://github.com/karust/openserp/releases y https://www.npmjs
 - Der MCP-Adapter unterstützt Stapelextraktion und kürzt lange Seitentexte standardmäßig.
 
 Vollständige Hinweise: https://github.com/karust/openserp/releases und https://www.npmjs.com/package/@openserp/mcp`,
-    pl_PL: `Aktualizuje OpenSERP do wersji 0.8.22. Wymaga StartOS 0.4.3 lub nowszego.
+    pl_PL: `Aktualizuje OpenSERP do wersji 0.8.22.
 
 **Nowości**
 
@@ -47,7 +47,7 @@ Vollständige Hinweise: https://github.com/karust/openserp/releases und https://
 - Adapter MCP obsługuje ekstrakcję wsadową i domyślnie skraca długie teksty stron.
 
 Pełne informacje: https://github.com/karust/openserp/releases oraz https://www.npmjs.com/package/@openserp/mcp`,
-    fr_FR: `Met à jour OpenSERP vers 0.8.22. Nécessite StartOS 0.4.3 ou une version ultérieure.
+    fr_FR: `Met à jour OpenSERP vers 0.8.22.
 
 **Nouveautés**
 

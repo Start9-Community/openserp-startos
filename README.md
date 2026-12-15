@@ -65,9 +65,10 @@ certificate is a deny record, not a trust anchor. The rebuild is temporary:
 return to upstream's `karust/openserp` only after both its browser and system
 trust stores reject G3 — an image's build date alone does not establish that,
 and upstream's current image still lists G3 in its browser and ships no CA
-bundle at all. It runs as the unprivileged `chrome` user. The image's `tini`
-runs as PID 1 and reaps orphaned Chromium processes. OpenSERP has 45 seconds
-to shut down, including up to 30 seconds to drain active requests.
+bundle at all. It runs as the unprivileged `chrome` user. With `runAsInit`, the
+image's `tini` entrypoint runs as PID 1 and reaps orphaned Chromium processes.
+OpenSERP has 45 seconds to shut down, including up to 30 seconds to drain
+active requests.
 
 The `mcp` image pins Node, `@openserp/mcp`, and the full dependency graph in
 `mcp/package-lock.json`. It runs as the base image's `node` user. Both
@@ -78,12 +79,14 @@ The wrapper fixes the server's settings rather than exposing them:
 
 - invalid upstream TLS certificates are rejected;
 - request-supplied proxy URLs are refused;
-- browser concurrency is capped at two processes;
-- batch extraction works on three URLs at a time; the MCP adapter waits longer
-  than the largest batch's deadline;
+- the browser process pool is capped at two Chrome processes;
+- extraction uses up to three URLs at a time with a 20-second per-URL budget;
+- the MCP adapter waits longer than the largest batch's deadline;
 - leakless browser cleanup is on;
 - logs go to stderr only, with no `logs.txt` file;
 - CORS is off on the OpenSERP API.
+
+The extraction limit is per request, so simultaneous batches multiply it.
 
 ## Volume and Data Layout
 
@@ -269,6 +272,7 @@ startos_managed_env_vars:
   - OPENSERP_APP_LOG_FORMAT
   - OPENSERP_APP_SAVE_LOG
   - OPENSERP_EXTRACT_MAX_CONCURRENT
+  - OPENSERP_EXTRACT_TIMEOUT
   - OPENSERP_BACKEND
   - OPENSERP_BASE_URL
   - OPENSERP_TIMEOUT_MS

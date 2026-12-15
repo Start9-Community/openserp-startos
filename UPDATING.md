@@ -49,8 +49,17 @@ adapter built from `mcp/`.
   port, and the `OPENSERP_*` variable names the wrapper sets.
 - Check that the API still disables CORS, verifies TLS certificates, and
   rejects request-supplied proxy URLs.
-- On OpenSERP or MCP image bumps, keep the largest `/extract/batch` deadline
-  below both `OPENSERP_TIMEOUT_MS` and Node's response-header timeout.
+- On OpenSERP or MCP image bumps, re-check the extraction deadline chain.
+  OpenSERP computes a batch ceiling as
+  `ceil(20 / extract.max_concurrent) * 2 * extract.timeout`. The package pins
+  `OPENSERP_EXTRACT_MAX_CONCURRENT=3` and `OPENSERP_EXTRACT_TIMEOUT=20s`, so a
+  full 20-URL batch is bounded by `7 * 40s = 280s`. Keep that below
+  `OPENSERP_TIMEOUT_MS` (`290000`) and below Node/undici's response-header
+  timeout (`300000ms` on Node 22.23.5). The timeout values are duration
+  strings; a bare number fails startup. If upstream removes `extract.timeout`
+  from its defaults, the environment pin goes inert without an error, so
+  verify the key still exists. The same formula bounds `extract=true` search
+  enrichment, which the old 120-second adapter timeout could also lose.
 
 ## Bumping the MCP adapter
 
