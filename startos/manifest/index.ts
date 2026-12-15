@@ -10,17 +10,17 @@ export const manifest = setupManifest({
   marketingUrl: 'https://openserp.org',
   donationUrl: null,
   description: { short, long },
-  // OpenSERP is stateless; this volume is declared to satisfy the SDK and is
-  // never mounted.
+  // OpenSERP keeps no application state; this volume holds the API password
+  // (store.json) and is backed up. It is never mounted into a container.
   volumes: ['main'],
   images: {
     openserp: {
       source: {
         dockerBuild: {
           buildArgs: {
-            OPENSERP: 'karust/openserp:0.8.14',
+            OPENSERP: 'karust/openserp:0.8.22',
             HEADLESS_SHELL:
-              'chromedp/headless-shell:stable@sha256:3da74b0945e4f80f00f0310bcda9f76cee283539ebd200a053a7bebf3de89423',
+              'chromedp/headless-shell:stable@sha256:fe9b51771f64909f53ecc9386f2b459ffc671a829f780d8d55ae2b898ab2291f',
           },
         },
       },

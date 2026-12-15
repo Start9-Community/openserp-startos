@@ -5,6 +5,6 @@
   "description": "Pinned runtime dependencies for the OpenSERP MCP sidecar",
   "license": "MIT",
   "dependencies": {
-    "@openserp/mcp": "0.1.6"
+    "@openserp/mcp": "0.1.13"
   }
 }

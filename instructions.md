@@ -6,10 +6,10 @@ you have.
 
 ## Documentation
 
-- [OpenSERP documentation](https://openserp.org/docs/) — endpoints, parameters, output formats, and client examples.
-- [Interactive API reference](https://openserp.org/docs/#api-docs) — the Swagger and OpenAPI endpoints the running service serves.
-- [Architecture](https://openserp.org/docs/architecture/) — browser and raw-HTTP modes, caching, resilience, and proxy behavior.
+- [OpenSERP documentation](https://openserp.org/docs/) — endpoints, parameters, output formats, architecture, and client examples.
 - [OpenSERP MCP](https://github.com/openserpapi/mcp) — the agent tools the MCP endpoint exposes.
+
+The running service's `/docs` page is the interactive API reference.
 
 ## What you get on StartOS
 
@@ -18,10 +18,10 @@ you have.
   opens on its own interactive documentation.
 - **An MCP endpoint** on a second address, so an AI assistant can use the same
   search as a tool without you writing any glue.
-- **A password on both of them**, which StartOS checks before anything reaches
-  the service.
-- **Nothing to configure and nothing stored.** No accounts, no database, no
-  results kept between restarts.
+- **A password on both of them**, which StartOS checks on every published
+  address before a request reaches the service.
+- **Nothing to configure.** No accounts, no database, and no results kept
+  between restarts; the only thing saved is the password StartOS checks.
 
 ## Getting set up
 
@@ -38,9 +38,11 @@ you have.
    your own requests. For example:
 
    ```bash
-   curl -u admin:<your-password> \
-     "<address>/duckduckgo/search?text=StartOS&limit=5"
+   curl --user admin \
+     "<address>/duck/search?text=StartOS&limit=5"
    ```
+
+   `curl` prompts for the password, so it does not land in your shell history.
 
 Endpoints worth knowing:
 
@@ -55,24 +57,35 @@ Endpoints worth knowing:
 ### Connecting an AI assistant
 
 The **MCP** interface is a Model Context Protocol endpoint. Point any MCP client
-at that address and it gains search and extraction as tools, named `search`,
-`mega_search`, and `extract`.
+at that address and it gains search and image search, multi-engine
+`mega_search`, page extraction (including PDFs and batch extraction), plus
+engine listings, as tools. For large batches, give the MCP client up to five
+minutes to wait or split the URLs into smaller groups.
 
 Your client has to send the same username and password. Most accept either a
 custom `Authorization` header or credentials in the URL
 (`https://admin:<your-password>@<host>:<port>/mcp`). A client that can do
 neither cannot use this endpoint.
 
-**Another service on this same server does not need the password.** Services
-talk to each other over an internal address that never leaves the machine, and
-that address is not behind the gate. Only addresses reachable from outside the
-server ask for credentials.
+**Another service on this same server sends the same password.** The internal
+address a service resolves is behind the gate too, so a service integration
+sends the username and password just as a client does.
+
+### If you publish OpenSERP through a tunnel
+
+If you publish OpenSERP through a tunnel such as StartTunnel to keep your home
+IP private, send its outbound traffic through that tunnel as well. Searches and
+page extractions are requests the service makes on its own, and they otherwise
+leave through the server's normal outbound route — the search engines and any
+site you extract would see your home address. If the tunnel is for another
+reason, such as a port your router cannot forward, there is nothing to change.
 
 ### If you lose the password
 
 Run **Actions → Set API Password** again. The form shows the current password,
-so it doubles as a way to look it up, and saving a new one takes effect
-immediately. Anything still using the old password will start getting rejected.
+so it doubles as a way to look it up, and saving a new one takes effect within
+a minute or so. Anything still using the old password will then start getting
+rejected.
 
 ### Searches that fail on a healthy service
 
