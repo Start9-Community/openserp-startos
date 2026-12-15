@@ -113,8 +113,9 @@ StartOS proxy checks.
 It holds one key, `apiPassword`, written only by the **Set API Password**
 action. `setupInterfaces` reads it reactively and hands it to the OS reverse
 proxy, so rotating it re-arms the gate without a restart. A hand edit to
-`apiPassword` is picked up the same way. While no password is set, both proxy
-legs answer `401` and the critical task blocks startup.
+`apiPassword` is picked up the same way. While no password is set, the proxy
+gate admits nobody; the critical task keeps the service stopped, so its
+interfaces are not reachable until a password is set.
 
 The wrapper passes OpenSERP settings through environment variables and leaves
 the image's `config.yaml` unchanged.

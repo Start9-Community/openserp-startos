@@ -5,7 +5,8 @@ import { apiPort, apiUsername, mcpHostId, mcpPort } from './utils'
 
 export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const password = await storeJson.read((s) => s?.apiPassword).const(effects)
-  // Both proxy legs deny all requests while no password is set.
+  // The proxy gate admits nobody while no password is set; the critical task
+  // keeps the service stopped until one exists.
   const proxy = {
     auth: {
       type: 'basic' as const,
