@@ -47,9 +47,10 @@ adapter built from `mcp/`.
   against what this package assumes: the entrypoint and its `serve` flags, the
   `chrome` user, the browser path in `OPENSERP_APP_BROWSER_PATH`, the internal
   port, and the `OPENSERP_*` variable names the wrapper sets.
-- Check for new defaults around CORS, TLS verification, and request-supplied
-  proxy URLs — the package turns all three off, and a rename silently restores
-  upstream's default.
+- Check that the API still disables CORS, verifies TLS certificates, and
+  rejects request-supplied proxy URLs.
+- On OpenSERP or MCP image bumps, keep the largest `/extract/batch` deadline
+  below both `OPENSERP_TIMEOUT_MS` and Node's response-header timeout.
 
 ## Bumping the MCP adapter
 

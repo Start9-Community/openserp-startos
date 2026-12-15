@@ -21,7 +21,7 @@ const dict = {
   Username: 15,
   Password: 16,
   // init/watchPassword.ts
-  'OpenSERP has no login of its own. Set a password before starting it, or anyone who can reach its address can search and fetch pages through your server.': 17,
+  'Set an API password to start OpenSERP and allow requests through the StartOS proxy.': 17,
 } as const
 
 /**

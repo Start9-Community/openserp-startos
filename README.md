@@ -65,10 +65,9 @@ certificate is a deny record, not a trust anchor. The rebuild is temporary:
 return to upstream's `karust/openserp` only after both its browser and system
 trust stores reject G3 — an image's build date alone does not establish that,
 and upstream's current image still lists G3 in its browser and ships no CA
-bundle at all. It runs as the unprivileged `chrome` user. The server runs
-under the image's `tini`, which reaps the Chromium processes it spawns, and
-`runAsInit` keeps the kernel as a second line of cleanup. Shutdown is given 45
-seconds, because a search in flight can take 30 to drain.
+bundle at all. It runs as the unprivileged `chrome` user. The image's `tini`
+runs as PID 1 and reaps orphaned Chromium processes. OpenSERP has 45 seconds
+to shut down, including up to 30 seconds to drain active requests.
 
 The `mcp` image pins Node, `@openserp/mcp`, and the full dependency graph in
 `mcp/package-lock.json`. It runs as the base image's `node` user. Both
@@ -80,15 +79,16 @@ The wrapper fixes the server's settings rather than exposing them:
 - invalid upstream TLS certificates are rejected;
 - request-supplied proxy URLs are refused;
 - browser concurrency is capped at two processes;
+- batch extraction works on three URLs at a time; the MCP adapter waits longer
+  than the largest batch's deadline;
 - leakless browser cleanup is on;
 - logs go to stderr only, with no `logs.txt` file;
-- CORS is off, since nothing here is a browser application.
+- CORS is off on the OpenSERP API.
 
 ## Volume and Data Layout
 
-OpenSERP keeps no application state. The package writes one file to disk: the
-API password in `store.json` on the `main` volume, so the StartOS gate survives
-a restart.
+OpenSERP keeps no application state. The package saves the API password in
+`store.json` on the `main` volume, so the StartOS gate survives a restart.
 
 | Volume | Mount Point | Purpose                                                         |
 | ------ | ----------- | --------------------------------------------------------------- |
@@ -110,13 +110,11 @@ StartOS proxy checks.
 It holds one key, `apiPassword`, written only by the **Set API Password**
 action. `setupInterfaces` reads it reactively and hands it to the OS reverse
 proxy, so rotating it re-arms the gate without a restart. A hand edit to
-`apiPassword` is picked up the same way. A missing value closes the gate —
-every address answers `401` — and the critical task keeps the service stopped
-until one is set.
+`apiPassword` is picked up the same way. While no password is set, both proxy
+legs answer `401` and the critical task blocks startup.
 
-Everything OpenSERP itself reads is delivered as an environment variable at
-launch, and the image's own `config.yaml` is left as shipped — there is no
-application configuration on disk to inspect or correct.
+The wrapper passes OpenSERP settings through environment variables and leaves
+the image's `config.yaml` unchanged.
 
 ## Dependencies
 
@@ -164,9 +162,8 @@ CDN response could act with the credentials a browser sends to that origin.
 
 **The service will not start until an API password is set.** A `critical` task
 raised at install points at the action that sets one, and StartOS refuses
-`start` while it stands. That ordering is the point: OpenSERP will happily serve
-an open search-and-fetch API to anyone who can reach it, so the package never
-lets it listen before the gate exists.
+`start` while it stands. The proxy rejects requests even before the task is
+completed.
 
 Nothing else is configured. Once the password is set the server starts, and the
 MCP adapter follows once the server's health check passes.
@@ -199,10 +196,8 @@ One task, and it blocks startup by design.
 | ---------------- | ---------- | ------------------------------------ | ------------------ |
 | Set API Password | `critical` | Init, whenever no password is stored | Running the action |
 
-Being `critical`, it suspends the service's ordinary controls until satisfied —
-correct here, because starting without it would publish an unauthenticated
-search API. The condition is re-evaluated reactively, so setting the password
-clears the task without a restart.
+The task condition is re-evaluated reactively, so setting the password clears
+the task without a restart.
 
 ## Health Checks
 
@@ -223,10 +218,10 @@ adapter does not start until the server is ready, so an `mcp` failure with
 
 ## Backups and Restore
 
-The declared `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`
-— and it holds only `store.json`, the API password. A restore therefore returns
-the password with the installation; a fresh install has none and raises the
-critical task. There is no other application state to preserve.
+The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')` —
+including `store.json`. A restore returns the password with the installation;
+a fresh install has none and raises the critical task. There is no OpenSERP
+application state to preserve.
 
 ## Limitations and Differences
 
@@ -273,6 +268,7 @@ startos_managed_env_vars:
   - OPENSERP_APP_LEAKLESS
   - OPENSERP_APP_LOG_FORMAT
   - OPENSERP_APP_SAVE_LOG
+  - OPENSERP_EXTRACT_MAX_CONCURRENT
   - OPENSERP_BACKEND
   - OPENSERP_BASE_URL
   - OPENSERP_TIMEOUT_MS

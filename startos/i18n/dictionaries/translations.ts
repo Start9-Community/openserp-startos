@@ -19,7 +19,7 @@ export default {
     14: 'Envía estos datos en cada petición a una dirección de OpenSERP, como autenticación básica HTTP.',
     15: 'Usuario',
     16: 'Contraseña',
-    17: 'OpenSERP no tiene inicio de sesión propio. Define una contraseña antes de iniciarlo, o cualquiera que alcance su dirección podrá buscar y descargar páginas a través de tu servidor.',
+    17: 'Define una contraseña de API para iniciar OpenSERP y permitir peticiones a través del proxy de StartOS.',
   },
   de_DE: {
     0: 'OpenSERP wird gestartet',
@@ -39,7 +39,7 @@ export default {
     14: 'Sende diese Daten bei jeder Anfrage an eine OpenSERP-Adresse als HTTP-Basic-Authentifizierung.',
     15: 'Benutzername',
     16: 'Passwort',
-    17: 'OpenSERP hat keine eigene Anmeldung. Lege ein Passwort fest, bevor du es startest — sonst kann jeder, der die Adresse erreicht, über deinen Server suchen und Seiten abrufen.',
+    17: 'Lege ein API-Passwort fest, um OpenSERP zu starten und Anfragen über den StartOS-Proxy zuzulassen.',
   },
   pl_PL: {
     0: 'Uruchamianie OpenSERP',
@@ -59,7 +59,7 @@ export default {
     14: 'Wysyłaj te dane przy każdym żądaniu do adresu OpenSERP, jako uwierzytelnianie HTTP basic.',
     15: 'Nazwa użytkownika',
     16: 'Hasło',
-    17: 'OpenSERP nie ma własnego logowania. Ustaw hasło przed uruchomieniem, bo inaczej każdy, kto dosięgnie tego adresu, może wyszukiwać i pobierać strony przez Twój serwer.',
+    17: 'Ustaw hasło API, aby uruchomić OpenSERP i zezwolić na żądania za pośrednictwem serwera proxy StartOS.',
   },
   fr_FR: {
     0: 'Démarrage d’OpenSERP',
@@ -79,6 +79,6 @@ export default {
     14: 'Envoyez ces identifiants à chaque requête vers une adresse OpenSERP, en authentification HTTP basic.',
     15: "Nom d'utilisateur",
     16: 'Mot de passe',
-    17: "OpenSERP n'a pas d'authentification propre. Définissez un mot de passe avant de le démarrer, sinon quiconque atteint son adresse peut rechercher et récupérer des pages via votre serveur.",
+    17: "Définissez un mot de passe pour l'API afin de démarrer OpenSERP et d'autoriser les requêtes via le proxy de StartOS.",
   },
 } satisfies Record<string, LangDict>

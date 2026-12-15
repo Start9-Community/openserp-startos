@@ -34,6 +34,5 @@ verified, tried, and decided belongs in the commit message and the PR body.
 
 ## This repo
 
-- **Keep `runAsInit` on the `openserp` daemon** — the image's `tini` reaps Chromium's orphans (upstream 0.8.19+); `runAsInit` is the kernel-level backstop.
-- **Siblings authenticate** — both proxy legs carry the gate, the bridge address included; the supported dependent path is the bridge, so a sibling sends the same credential. The container address remains reachable ungated by any service on the shared bridge; that is a platform limitation, not a supported integration path.
+- **Keep `runAsInit` on the `openserp` daemon** — StartOS runs `tini` as PID 1.
 - **Regenerate `mcp/package-lock.json` when changing the `mcp` image's dependencies** — it pins that image's whole graph.

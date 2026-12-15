@@ -38,7 +38,7 @@ The running service's `/docs` page is the interactive API reference.
    your own requests. For example:
 
    ```bash
-   curl -u admin:<your-password> \
+   curl --user admin \
      "<address>/duck/search?text=StartOS&limit=5"
    ```
 
@@ -57,7 +57,8 @@ Endpoints worth knowing:
 The **MCP** interface is a Model Context Protocol endpoint. Point any MCP client
 at that address and it gains search and image search, multi-engine
 `mega_search`, page extraction (including PDFs and batch extraction), plus
-engine listings, as tools.
+engine listings, as tools. For large batches, give the MCP client up to five
+minutes to wait or split the URLs into smaller groups.
 
 Your client has to send the same username and password. Most accept either a
 custom `Authorization` header or credentials in the URL
@@ -71,11 +72,12 @@ sends the username and password just as a client does.
 ### If you publish OpenSERP through a tunnel
 
 If you publish OpenSERP through a tunnel such as StartTunnel to keep your home
-IP private, send its outbound traffic through that tunnel as well. Searches and
-page extractions are requests the service makes on its own, and they otherwise
-leave through the server's normal outbound route — the search engines and any
-site you extract would see your home address. If the tunnel is for another
-reason, such as a port your router cannot forward, there is nothing to change.
+IP private, also select the tunnel as the gateway on OpenSERP's
+[Outbound Traffic](https://docs.start9.com/start-os/outbound-traffic.html) tab.
+Publishing the interface does not change where searches and extractions leave
+from. If they leave through your home connection, search engines and sites you
+extract see your home IP. If the tunnel is for another reason, such as a port
+your router cannot forward, there is nothing to change.
 
 ### If you lose the password
 
